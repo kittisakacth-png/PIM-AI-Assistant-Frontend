@@ -83,14 +83,14 @@ const uploadFile = async () => {
 
       setUploading(true);
 
-      await axios.post(
-               `${API}/upload-pdf`,
-  formData
+      const response = await axios.post(
+    `${API}/upload-pdf`,
+    formData
 );
 
-      setMessage(
-        `✅ ${response.data.file} อัปโหลดเรียบร้อย`
-      );
+setMessage(
+    `✅ ${response.data.file} อัปโหลดเรียบร้อย`
+);
       loadDocuments();
 
     } catch (error) {
